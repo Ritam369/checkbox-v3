@@ -24,7 +24,7 @@ const main = async () => {
   const OIDC_URL = `http://localhost:${process.env.OIDC_PORT ?? 8000}`;
   const APP_URL = `http://localhost:${process.env.CHECKBOX_PORT ?? 4000}`;
 
-  // ── Auth middleware ──────────────────────────────────────────────────────────
+
   // Protects all routes below it. If no valid token cookie, redirect to OIDC server sign-in.
   // After successful sign-in, the OIDC sign-in controller redirects back to
   // /set-cookie?token=... so the cookie gets set and the user lands on the checkbox app.
@@ -52,7 +52,7 @@ const main = async () => {
       };
       next();
     } catch (err) {
-      // Token is invalid or expired — clear the bad cookie and redirect to OIDC sign-in
+      // If token is invalid or expired — clear the bad cookie and redirect to OIDC sign-in
       console.log(`Invalid token cookie — clearing and redirecting:`, err.message);
       res.clearCookie("token");
       const redirectUri = `${APP_URL}/set-cookie`;

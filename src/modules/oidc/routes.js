@@ -10,14 +10,12 @@ import {
 
 const router = Router();
 
-// ── OIDC discovery ────────────────────────────────────────────────────────────
 // GET /.well-known/openid-configuration — tells clients where all OIDC endpoints live
 router.get("/.well-known/openid-configuration", getOpenIdConfig);
 
-// GET /.well-known/jwks.json — exposes the public key as a JWK set for token verification
+// GET /.well-known/jwks.json — exposes the public key for token verification
 router.get("/.well-known/jwks.json", getJwks);
 
-// ── Authentication endpoints ──────────────────────────────────────────────────
 // GET /o/authenticate — serves the sign-in HTML page
 router.get("/o/authenticate", (req, res) =>
   res.sendFile(path.resolve("public", "authenticate.html")),

@@ -11,7 +11,10 @@ app.get("/health", (req, res) =>
   res.json({ message: "OIDC server is healthy", healthy: true }),
 );
 
-// ── OIDC routes ──────────────────────────────────────────────────────────────
+app.get("/", (req, res) =>
+  res.status(302).redirect("/o/authenticate")
+);
+
 // All routes are fully qualified inside routes.js:
 //   GET  /.well-known/openid-configuration
 //   GET  /.well-known/jwks.json
