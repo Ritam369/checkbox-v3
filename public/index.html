@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1million checkboxes</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css"
+    />
+
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0a0a0a;
+        --surface: #111111;
+        --surface-2: #171717;
+        --border: rgba(255, 255, 255, 0.08);
+        --text: #ededed;
+        --muted: #a1a1aa;
+        --accent: #ffffff;
+        --shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background:
+          radial-gradient(
+            circle at top,
+            rgba(255, 255, 255, 0.06),
+            transparent 38%
+          ),
+          linear-gradient(180deg, #0a0a0a 0%, #0f0f10 100%);
+        color: var(--text);
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        padding: 48px 24px 56px;
+      }
+
+      h1 {
+        margin: 0 auto 20px;
+        max-width: 1100px;
+        font-size: clamp(2rem, 4vw, 3.5rem);
+        letter-spacing: -0.04em;
+        line-height: 1;
+        font-weight: 700;
+      }
+
+      #container {
+        width: min(1100px, 100%);
+        margin: 0 auto;
+        padding: 20px;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(22px, 1fr));
+        gap: 10px;
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.035),
+          rgba(255, 255, 255, 0.015)
+        );
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(12px);
+      }
+
+      /* Wrapper needed so we can position the tooltip relative to each checkbox */
+      .checkbox-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      #container input[type="checkbox"] {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 18px;
+        height: 18px;
+        margin: 0;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 5px;
+        background: var(--surface);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+        cursor: pointer;
+        transition:
+          transform 0.15s ease,
+          border-color 0.15s ease,
+          background-color 0.15s ease,
+          box-shadow 0.15s ease;
+        accent-color: var(--accent);
+      }
+
+      #container input[type="checkbox"]:hover {
+        transform: translateY(-1px);
+        border-color: rgba(255, 255, 255, 0.35);
+        background: var(--surface-2);
+      }
+
+      #container input[type="checkbox"]:checked {
+        background: linear-gradient(180deg, #ffffff 0%, #cfcfcf 100%);
+        border-color: #ffffff;
+        box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.08);
+      }
+
+      #container input[type="checkbox"]:focus-visible {
+        outline: 2px solid rgba(255, 255, 255, 0.75);
+        outline-offset: 2px;
+      }
+
+      /* Tooltip — shown on hover only when the checkbox is checked and has a firstName */
+      .checkbox-tooltip {
+        display: none;
+        position: absolute;
+        bottom: calc(100% + 6px);
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(24, 24, 24, 0.96);
+        color: var(--text);
+        font-size: 11px;
+        font-weight: 500;
+        padding: 3px 7px;
+        border-radius: 6px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        white-space: nowrap;
+        pointer-events: none;
+        z-index: 10;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      }
+
+      /* Only show tooltip when the wrapper is hovered AND the checkbox is checked */
+      .checkbox-wrapper:hover .checkbox-tooltip {
+        display: block;
+      }
+
+      .toastify {
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        padding: 12px 14px;
+        background: linear-gradient(
+          180deg,
+          rgba(17, 17, 17, 0.98),
+          rgba(24, 24, 24, 0.98)
+        ) !important;
+        color: var(--text) !important;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+        backdrop-filter: blur(12px);
+        font-family: inherit;
+      }
+
+      .toastify .toast-close {
+        color: rgba(237, 237, 237, 0.72);
+        opacity: 1;
+        text-shadow: none;
+        font-weight: 400;
+      }
+
+      .toastify .toast-close:hover {
+        color: var(--text);
+      }
+
+      @media (max-width: 640px) {
+        body {
+          padding: 28px 16px 40px;
+        }
+
+        #container {
+          padding: 16px;
+          gap: 8px;
+          border-radius: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1 style="text-align: center">1 Million Checkboxes</h1>
+    <div id="container"></div>
+  </body>
+  <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+    const container = document.getElementById("container");
+    const CHECKBOX_COUNT = 1000;
+
+    // Builds or rebuilds the entire checkbox grid from a state array.
+    // Each element is now: { checked: boolean, firstName: string | null }
+    function buildCheckboxes(checkboxes) {
+      while (container.firstChild) {
+        // this is given because we want to clear the unsaved states that happened after the elapsed time of rate-limiter from the container before adding new checkboxes
+        container.removeChild(container.firstChild);
+      }
+
+      checkboxes.forEach((state, i) => {
+        const wrapper = document.createElement("div");
+        wrapper.className = "checkbox-wrapper";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.id = `checkbox-${i}`;
+        checkbox.checked = state.checked;
+
+        // Tooltip — only rendered when checked and firstName is known
+        const tooltip = document.createElement("span");
+        tooltip.className = "checkbox-tooltip";
+        tooltip.dataset.index = i;
+
+        if (state.checked && state.firstName) {
+          tooltip.textContent = state.firstName;
+        }
+
+        wrapper.appendChild(checkbox);
+        wrapper.appendChild(tooltip);
+        container.appendChild(wrapper);
+      });
+    }
+
+    async function fetchStateFromServer() {
+      try {
+        const response = await fetch("/checkboxes", { method: "GET" });
+        const { checkboxes } = await response.json();
+        if (checkboxes) {
+          buildCheckboxes(checkboxes);
+        }
+      } catch (error) {
+        console.error("Error fetching checkbox states:", error);
+      }
+    }
+
+    window.addEventListener("load", async () => {
+      await fetchStateFromServer(); //for every refresh or any new socket or any new server at first, data will be fetched
+
+      container.addEventListener("change", (e) => {
+        if (e.target.type === "checkbox") {
+          socket.emit("client:checkbox:change", {
+            id: e.target.id,
+            checked: e.target.checked,
+          });
+          fetchStateFromServer();
+          console.log(
+            `Checkbox changed:` +
+              JSON.stringify({
+                id: e.target.id,
+                checked: e.target.checked,
+              }),
+          );
+        }
+      });
+    });
+
+    // Real-time update from another user — update just the one checkbox that changed
+    socket.on("server:checkbox:change", (data) => {
+      const checkbox = document.getElementById(data.id);
+      if (checkbox) {
+        checkbox.checked = data.checked;
+
+        // Update the tooltip for this checkbox
+        const wrapper = checkbox.parentElement;
+        const tooltip = wrapper.querySelector(".checkbox-tooltip");
+        if (tooltip) {
+          if (data.checked && data.firstName) {
+            tooltip.textContent = data.firstName;
+          } else {
+            // Unchecked — clear the tooltip so it doesn't show on hover
+            tooltip.textContent = "";
+          }
+        }
+      }
+    });
+
+    socket.on("server:error:rate-limit", (data) => {
+      const errorMessage =
+        data?.error || "Too many updates right now. Please wait a moment.";
+
+      Toastify({
+        text: errorMessage,
+        duration: 3500,
+        gravity: "top",
+        position: "right",
+        close: true,
+        stopOnFocus: true,
+        className: "toastify",
+      }).showToast();
+    });
+  </script>
+</html>
