@@ -29,6 +29,7 @@ Any user who visits the app must authenticate first. Once signed in, they can ch
 ## Features Implemented
 
 - **OIDC authentication server** — sign up, sign in, userinfo endpoint, JWKS endpoint, OpenID discovery endpoint
+> Note: **No OAuth2.0** — Implemented OIDC protocol but couldn't apply OAuth2.0 as I can't deploy my site, though I built it properly and it's working properly in local enviroment, but due to no deployment, I had to use OIDC code in this codebase.
 - **RS256 JWT** — tokens signed with a private key, verified with the public key
 - **httpOnly cookie session** — JWT stored as a cookie, never accessible to JavaScript (XSS protection)
 - **Protected routes** — unauthenticated requests to the checkbox app are redirected to the OIDC server
@@ -311,11 +312,5 @@ If the rate limit is not hit, the timestamp is updated in Redis with `SET last-o
 | `POST` | `/o/authenticate/sign-up` | Register a new user |
 | `GET` | `/o/userinfo` | Return user profile from a valid `Bearer` token |
 | `GET` | `/health` | Health check |
-
----
-
-## Screenshots or Demo Link
-
-> Add screenshots or a deployed demo link here.
 
 ---
