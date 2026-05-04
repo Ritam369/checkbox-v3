@@ -31,7 +31,7 @@ export async function getCheckboxes(req, res) {
 export async function initCheckbox(io) {
   // Socket.IO middleware — runs before the "connection" event
   // Reads the JWT from the httpOnly cookie sent on the WebSocket handshake
-  io.use((socket, next) => {
+  io.use(async (socket, next) => {
     const cookieHeader = socket.handshake.headers.cookie;
 
     if (!cookieHeader) {
@@ -47,7 +47,7 @@ export async function initCheckbox(io) {
       }),
     );
 
-    const token = cookies["token"];
+    const token = cookies["auth_token"];
 
     if (!token) {
       console.log(`Socket ${socket.id} rejected: no token cookie`);
@@ -55,11 +55,11 @@ export async function initCheckbox(io) {
     }
 
     try {
-      const claims = verifyToken(token);
+      const claims = await verifyToken(token);
       // Attach user info to the socket for use in event handlers
       socket.user = {
         id: claims.sub,
-        firstName: claims.given_name,
+        firstName: claims.name,
         email: claims.email,
       };
       console.log(
